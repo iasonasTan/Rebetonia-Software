@@ -43,8 +43,7 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        // noinspection all
-        initWebView(Utils.calculate(getIntent(), intent -> intent.getAction().equals("highlight")));
+        initWebView(Utils.calculate(getIntent(), intent -> intent.hasExtra("highlight")));
         initRefreshListener();
 
         Intent settingsIntent = new Intent(getBaseContext(), SettingsActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -84,6 +83,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initWebView(boolean highlight) {
+        Log.d("launch", "Launching main activity with intent action highlight = "+highlight);
         mWebView = findViewById(R.id.web_view);
         mWebView.setWebViewClient(new WebViewClient() {
             @Override

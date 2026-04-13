@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Request Manager Rebetonia</string>
+    <string name="ok" translatable="false">OK</string>
+
+    <string name="zoom">Zoom</string>
+    <string name="refresh">Aggiorna</string>
+    <string name="refreshing">Aggiornamento…</string>
+    <string name="requests">Richieste</string>
+
+    <string name="app_version">"Versione App: "</string>
+    <string name="notifications_may_not">Le notifiche potrebbero non funzionare.</string>
+    <string name="battery_warning"><![CDATA[Le limitazioni della batteria di Android sono abbastanza restrittive da bloccare le notifiche ricevute da questa app.\nPuoi andare in Informazioni App > Batteria e selezionare "Senza restrizioni" in modo che l\'app riceva sempre le notifiche.]]></string>
+
+    <string name="reload_button_content_description">Pulsante ricarica</string>
+    <string name="settings_button_content_description">Pulsante impostazioni</string>
+    <string name="unzoom_content_description">Riduci zoom</string>
+    <string name="zoom_content_description">Aumenta zoom</string>
+</resources>

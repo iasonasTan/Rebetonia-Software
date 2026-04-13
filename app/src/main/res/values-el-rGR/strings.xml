@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Request Manager Rebetonia</string>
+    <string name="ok" translatable="false">OK</string>
+
+    <string name="zoom">Ζουμ</string>
+    <string name="refresh">Ανανέωση</string>
+    <string name="refreshing">Ανανέωση…</string>
+    <string name="requests">Αιτήματα</string>
+
+    <string name="app_version">"Έκδοση Εφαρμογής: "</string>
+    <string name="notifications_may_not">Οι ειδοποιήσεις ενδέχεται να μην λειτουργούν.</string>
+    <string name="battery_warning"><![CDATA[Οι περιορισμοί μπαταρίας του Android είναι αρκετά αυστηροί ώστε να εμποδίζουν τις ειδοποιήσεις που λαμβάνει αυτή η εφαρμογή.\nΜπορείτε να μεταβείτε στις Πληροφορίες Εφαρμογής > Μπαταρία και να επιλέξετε "Χωρίς περιορισμό", ώστε η εφαρμογή να λαμβάνει πάντα ειδοποιήσεις.]]></string>
+
+    <string name="reload_button_content_description">Κουμπί επαναφόρτωσης</string>
+    <string name="settings_button_content_description">Κουμπί ρυθμίσεων</string>
+    <string name="unzoom_content_description">Σμίκρυνση</string>
+    <string name="zoom_content_description">Μεγέθυνση</string>
+</resources>
