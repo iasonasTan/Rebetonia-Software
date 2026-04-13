@@ -12,11 +12,11 @@ import java.util.function.Function;
  */
 public final class Utils {
     /**
-     *
-     * @param object
-     * @param func
-     * @return
-     * @param <T>
+     * This class returns results of given function and if any exception is thrown, false is returned.
+     * @param object object used to generate a result.
+     * @param func func that returns the condition
+     * @return true only and only if func returns it and no exception is thrown; false otherwise.
+     * @param <T> Type of object to check.
      */
     public static <T> boolean calculate(T object, Function<T, Boolean> func) {
         try {
@@ -27,6 +27,11 @@ public final class Utils {
         }
     }
 
+    /**
+     * This class checks if night mode is enabled.
+     * @param context Context to check if it has night theme enabled.
+     * @return true, if night theme is enabled; false otherwise.
+     */
     // Source - https://stackoverflow.com/a/71727623
     // Posted by Mustafa Poya
     // Retrieved 2026-04-12, License - CC BY-SA 4.0
