@@ -1,12 +1,21 @@
 <resources>
-    <string name="app_name">Request Manager Rebetonia</string>
-    <string name="reload_button_content_description">Reload Button</string>
+    <string name="app_name" translatable="false">Request Manager Rebetonia</string>
+    <string name="ok" translatable="false">OK</string>
+
+    <!-- Button text -->
+    <string name="zoom">Zoom</string>
     <string name="refresh">Refresh</string>
+    <string name="refreshing">Refreshing…</string>
+    <string name="requests">Requests</string>
+
+    <!-- Label text-->
+    <string name="app_version">"App Version: "</string>
+    <string name="notifications_may_not">Notifications may not work.</string>
+    <string name="battery_warning"><![CDATA[Android\'s battery limitations are strict enough to block notifications that this app receive.\nYou can go to AppInfo > Battery and select unrestricted so app always receives notifications.]]></string>
+
+    <!-- Content description of image buttons -->
+    <string name="reload_button_content_description">Reload Button</string>
+    <string name="settings_button_content_description">Settings button</string>
     <string name="unzoom_content_description">Unzoom</string>
     <string name="zoom_content_description">Zoom</string>
-    <string name="notifications_may_not_work">Notifications may not work.</string>
-    <string name="notification_warning">It seems like your version of Android is old enough to not work with the modern notification system, that means notifications may not work but other parts of the application will work normally.</string>
-    <string name="settings_button_content_description">Settings button</string>
-    <string name="zoom">Zoom</string>
-    <string name="app_version">"App Version: "</string>
 </resources>

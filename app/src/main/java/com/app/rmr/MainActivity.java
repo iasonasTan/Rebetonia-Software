@@ -50,6 +50,7 @@ public class MainActivity extends AppCompatActivity {
         Intent settingsIntent = new Intent(getBaseContext(), SettingsActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         findViewById(R.id.show_settings).setOnClickListener(v -> getBaseContext().startActivity(settingsIntent));
 
+        new Greeter().greet(this);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             askForPermissions();
         }
@@ -115,7 +116,7 @@ public class MainActivity extends AppCompatActivity {
     private final class RefreshListener implements View.OnClickListener {
         @Override
         public void onClick(View v) {
-            Toast.makeText(getBaseContext(), "Refreshing...", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getBaseContext(), R.string.refreshing  , Toast.LENGTH_SHORT).show();
             mWebView.loadUrl(URLManager.getUrl(getBaseContext(), false));
             //mWebView.reload();
         }

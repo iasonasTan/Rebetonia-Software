@@ -27,7 +27,7 @@ public class FirebaseService extends FirebaseMessagingService {
     public void onCreate() {
         super.onCreate();
         NotificationChannel channel = new NotificationChannel(
-                "requests", "Requests", NotificationManager.IMPORTANCE_HIGH
+                "requests", getString(R.string.requests), NotificationManager.IMPORTANCE_HIGH
         );
         mNotificationManager = getSystemService(NotificationManager.class);
         mNotificationManager.createNotificationChannel(channel);
