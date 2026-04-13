@@ -4,7 +4,6 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.util.Log;
 
-import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**

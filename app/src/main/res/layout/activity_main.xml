@@ -35,24 +35,16 @@
             android:layout_height="wrap_content" />
 
         <ImageButton
-            android:layout_weight="1"
-            android:id="@+id/unzoom_btn"
-            android:contentDescription="@string/unzoom_content_description"
-            android:src="@drawable/unzoom"
+            android:id="@+id/show_settings"
+            android:src="@drawable/settings"
             android:scaleType="fitCenter"
+            android:contentDescription="@string/settings_button_content_description"
             android:background="@android:color/transparent"
+            android:layout_weight="1"
             android:layout_width="0dp"
             android:layout_height="wrap_content" />
 
-        <ImageButton
-            android:layout_weight="1"
-            android:id="@+id/zoom_btn"
-            android:contentDescription="@string/zoom_content_description"
-            android:src="@drawable/zoom"
-            android:scaleType="fitCenter"
-            android:background="@android:color/transparent"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content" />
+
     </LinearLayout>
 
     <WebView

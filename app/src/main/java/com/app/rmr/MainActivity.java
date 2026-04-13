@@ -1,10 +1,10 @@
 package com.app.rmr;
 
 import android.Manifest;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -17,13 +17,11 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.RequiresApi;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.messaging.FirebaseMessaging;
 
 public class MainActivity extends AppCompatActivity {
@@ -48,6 +46,10 @@ public class MainActivity extends AppCompatActivity {
         // noinspection all
         initWebView(Utils.calculate(getIntent(), intent -> intent.getAction().equals("highlight")));
         initRefreshListener();
+
+        Intent settingsIntent = new Intent(getBaseContext(), SettingsActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        findViewById(R.id.show_settings).setOnClickListener(v -> getBaseContext().startActivity(settingsIntent));
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             askForPermissions();
         }
@@ -78,8 +80,6 @@ public class MainActivity extends AppCompatActivity {
         View.OnClickListener refreshListener = new RefreshListener();
         findViewById(R.id.refresh_btn).setOnClickListener(refreshListener);
         findViewById(R.id.refresh_img_btn).setOnClickListener(refreshListener);
-        findViewById(R.id.zoom_btn).setOnClickListener(new ZoomListener(ZoomListener.ZOOM));
-        findViewById(R.id.unzoom_btn).setOnClickListener(new ZoomListener(ZoomListener.UNZOOM));
     }
 
     private void initWebView(boolean highlight) {
@@ -102,23 +102,14 @@ public class MainActivity extends AppCompatActivity {
         int zoom = getSharedPreferences("zoomPreferences", Context.MODE_PRIVATE).getInt("zoom", 100);
         settings.setTextZoom(zoom);
         mWebView.loadUrl(URLManager.getUrl(getBaseContext(), highlight));
-        //mWebView.reload();
     }
 
-    private static final class URLManager {
-        public static String getUrl(Context context, boolean highlight) {
-            String url = "https://rebetonia.rf.gd/admin-09fio23r09fJF093L.php";
-            if(Utils.isNightMode(context)) {
-                url = url + "?night=1";
-            }
-            if(highlight) {
-                url = url + "&highlight=1";
-            }
-            return url;
-        }
-
-        private URLManager() {
-        }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        int zoom = getSharedPreferences("zoomPreferences", Context.MODE_PRIVATE).getInt("zoom", 100);
+        mWebView.getSettings().setTextZoom(zoom);
+        mWebView.reload();
     }
 
     private final class RefreshListener implements View.OnClickListener {
@@ -127,33 +118,6 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(getBaseContext(), "Refreshing...", Toast.LENGTH_SHORT).show();
             mWebView.loadUrl(URLManager.getUrl(getBaseContext(), false));
             //mWebView.reload();
-        }
-    }
-
-    private final class ZoomListener implements View.OnClickListener {
-        public static final String ZOOM   = "zoom";
-        public static final String UNZOOM = "unzoom";
-
-        private final String mAction;
-
-        public ZoomListener(String action) {
-            mAction = action;
-        }
-
-        @Override
-        public void onClick(View v) {
-            int zoom = mWebView.getSettings().getTextZoom();
-            if(mAction.equals(ZOOM)) {
-                zoom += 10;
-            }
-            if(mAction.equals(UNZOOM)) {
-                zoom -= 10;
-            }
-            mWebView.getSettings().setTextZoom(zoom);
-            getSharedPreferences("zoomPreferences", Context.MODE_PRIVATE)
-                    .edit()
-                    .putInt("zoom", zoom)
-                    .apply();
         }
     }
 }
