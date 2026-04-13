@@ -11,7 +11,7 @@
     <LinearLayout
         android:orientation="horizontal"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="70dp">
 
         <ImageButton
             android:layout_weight="1"
@@ -21,7 +21,7 @@
             android:scaleType="fitCenter"
             android:background="@android:color/transparent"
             android:layout_width="0dp"
-            android:layout_height="wrap_content" />
+            android:layout_height="match_parent" />
 
         <TextView
             android:id="@+id/zoom_view"
@@ -39,12 +39,44 @@
             android:scaleType="fitCenter"
             android:background="@android:color/transparent"
             android:layout_width="0dp"
-            android:layout_height="wrap_content" />
+            android:layout_height="match_parent" />
     </LinearLayout>
 
     <WebView
+        android:layout_marginTop="10dp"
         android:id="@+id/update_check_webView"
         android:layout_width="match_parent"
-        android:layout_height="150dp" />
+        android:layout_height="200dp" />
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_marginTop="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:fontFamily="@font/pt_mono_regular"
+            android:text="@string/app_name"
+            android:textSize="20sp"
+            android:textAlignment="center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/appVersion"
+            android:textSize="20sp"
+            android:textAlignment="center"
+            android:fontFamily="@font/pt_mono_regular"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/copyright"
+            android:fontFamily="@font/pt_mono_regular"
+            android:textSize="20sp"
+            android:textAlignment="center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
 
 </LinearLayout>

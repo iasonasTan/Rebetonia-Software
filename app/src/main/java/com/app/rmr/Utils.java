@@ -1,6 +1,8 @@
 package com.app.rmr;
 
 import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.util.Log;
 
@@ -44,5 +46,15 @@ public final class Utils {
      * Private constructor to prevent instantiation.
      */
     private Utils() {
+    }
+
+    static String getAppVersion(Context context) {
+        try {
+            PackageManager packageManager = context.getPackageManager();
+            PackageInfo packageInfo = packageManager.getPackageInfo(context.getPackageName(), 0);
+            return packageInfo.versionName;
+        } catch (Exception e) {
+            return "Could not get app version";
+        }
     }
 }

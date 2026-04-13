@@ -8,4 +8,5 @@
     <string name="notification_warning">It seems like your version of Android is old enough to not work with the modern notification system, that means notifications may not work but other parts of the application will work normally.</string>
     <string name="settings_button_content_description">Settings button</string>
     <string name="zoom">Zoom</string>
+    <string name="app_version">"App Version: "</string>
 </resources>
