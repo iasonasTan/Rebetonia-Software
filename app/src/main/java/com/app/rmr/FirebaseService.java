@@ -1,0 +1,60 @@
+package com.app.rmr;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.os.Build;
+import android.util.Log;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
+
+import com.google.firebase.messaging.FirebaseMessagingService;
+import com.google.firebase.messaging.RemoteMessage;
+
+public class FirebaseService extends FirebaseMessagingService {
+    private NotificationManager mNotificationManager;
+
+    @Override
+    public void onNewToken(@NonNull String token) {
+        super.onNewToken(token);
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        NotificationChannel channel = new NotificationChannel(
+                "requests", "Requests", NotificationManager.IMPORTANCE_HIGH
+        );
+        mNotificationManager = getSystemService(NotificationManager.class);
+        mNotificationManager.createNotificationChannel(channel);
+        Log.d("FCM", "FirebaseService created!");
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    @Override
+    public void onMessageReceived(RemoteMessage message) {
+        RemoteMessage.Notification notification = message.getNotification();
+        if(notification != null) {
+            String title = notification.getTitle();
+            String body = notification.getBody();
+
+            Intent openIntent = new Intent(getApplicationContext(), MainActivity.class)
+                    .setAction("highlight");
+            PendingIntent pendingIntent = PendingIntent.getActivity(getApplicationContext(), 2, openIntent, PendingIntent.FLAG_IMMUTABLE);
+
+            Notification requestNotification = new Notification.Builder(getApplicationContext(), "requests")
+                    .setContentTitle(title)
+                    .setContentText(body)
+                    .setContentIntent(pendingIntent)
+                    .setSmallIcon(R.mipmap.ic_launcher)
+                    .setAutoCancel(true)
+                    .build();
+
+            mNotificationManager.notify(1, requestNotification);
+        }
+    }
+}

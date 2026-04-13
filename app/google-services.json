@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "806730718662",
+    "project_id": "request-manager-rebetonia",
+    "storage_bucket": "request-manager-rebetonia.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:806730718662:android:f4aa46f760e1310f35e6c7",
+        "android_client_info": {
+          "package_name": "com.app.rmr"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCzgwsKbzzs8M-JNGGLSj25TUA1h21BKyo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
