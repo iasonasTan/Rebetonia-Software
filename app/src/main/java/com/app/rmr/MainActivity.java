@@ -53,21 +53,6 @@ public class MainActivity extends AppCompatActivity {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             askForPermissions();
         }
-//        else {
-//            if (!getSharedPreferences("warning", Context.MODE_PRIVATE)
-//                    .getBoolean("notificationWarningShown", false)) {
-//
-//                new AlertDialog.Builder(getBaseContext())
-//                        .setTitle(R.string.notifications_may_not_work)
-//                        .setMessage(R.string.notification_warning)
-//                        .show();
-//
-//                getSharedPreferences("warning", Context.MODE_PRIVATE)
-//                        .edit()
-//                        .putBoolean("notificationWarningShown", true)
-//                        .apply();
-//            }
-//        }
     }
 
     @RequiresApi(api = Build.VERSION_CODES.TIRAMISU)

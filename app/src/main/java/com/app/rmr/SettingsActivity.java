@@ -2,11 +2,15 @@ package com.app.rmr;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -57,6 +61,19 @@ public class SettingsActivity extends AppCompatActivity {
 
     private void initUpdateCheck() {
         WebView webView = findViewById(R.id.update_check_webView);
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                String url = request.getUrl().toString();
+                if (url.endsWith(".apk") || url.endsWith(".html")) {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                    startActivity(intent);
+                    return true;
+                }
+                view.loadUrl(url);
+                return true;
+            }
+        });
         WebSettings settings = webView.getSettings();
         // noinspection all
         settings.setJavaScriptEnabled(true);

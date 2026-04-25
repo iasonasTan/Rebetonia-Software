@@ -36,7 +36,6 @@ public class FirebaseService extends FirebaseMessagingService {
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public void onMessageReceived(RemoteMessage message) {
-        // Ελέγχουμε αν το μήνυμα περιέχει δεδομένα (data payload)
         if (!message.getData().isEmpty()) {
             String title = message.getData().get("title");
             String body = message.getData().get("body");
@@ -45,7 +44,6 @@ public class FirebaseService extends FirebaseMessagingService {
                     .setAction("highlight")
                     .putExtra("highlight", true);
 
-            // Μικρό tip: Πρόσθεσε το FLAG_UPDATE_CURRENT για να είσαι σίγουρος ότι τα extras δεν θα χαθούν αν υπάρξει κι άλλη ειδοποίηση
             PendingIntent pendingIntent = PendingIntent.getActivity(
                     getApplicationContext(),
                     2,
@@ -57,7 +55,7 @@ public class FirebaseService extends FirebaseMessagingService {
                     .setContentTitle(title)
                     .setContentText(body)
                     .setContentIntent(pendingIntent)
-                    .setSmallIcon(R.mipmap.ic_launcher) // Βεβαιώσου ότι έχεις ένα λευκό/διάφανο εικονίδιο για το smallIcon
+                    .setSmallIcon(R.mipmap.ic_launcher)
                     .setAutoCancel(true)
                     .build();
 
