@@ -16,4 +16,10 @@
     <string name="settings_button_content_description">Pulsante impostazioni</string>
     <string name="unzoom_content_description">Riduci zoom</string>
     <string name="zoom_content_description">Aumenta zoom</string>
+
+    <string name="use_custom_style">Usa stile personalizzato</string>
+    <string name="select_background_color">Seleziona colore di sfondo</string>
+    <string name="select_foreground_color">Seleziona colore del testo</string>
+    <string name="select_spacing">Seleziona spaziatura</string>
+    <string name="select_corner_roundness">Seleziona arrotondamento angoli</string>
 </resources>

@@ -1,4 +1,4 @@
-package com.app.rmr;
+package com.app.rmr.firebase;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -11,6 +11,7 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 
+import com.app.rmr.R;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 
@@ -40,7 +41,7 @@ public class FirebaseService extends FirebaseMessagingService {
             String title = message.getData().get("title");
             String body = message.getData().get("body");
 
-            Intent openIntent = new Intent(getApplicationContext(), MainActivity.class)
+            Intent openIntent = new Intent(getApplicationContext(), com.app.rmr.MainActivity.class)
                     .setAction("highlight")
                     .putExtra("highlight", true);
 

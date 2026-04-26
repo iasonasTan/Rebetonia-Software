@@ -1,82 +1,159 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
-    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="10dp"
     tools:context=".SettingsActivity">
 
     <LinearLayout
-        android:orientation="horizontal"
-        android:layout_width="match_parent"
-        android:layout_height="70dp">
-
-        <ImageButton
-            android:layout_weight="1"
-            android:id="@+id/unzoom_btn"
-            android:contentDescription="@string/unzoom_content_description"
-            android:src="@drawable/unzoom"
-            android:scaleType="fitCenter"
-            android:background="@android:color/transparent"
-            android:layout_width="0dp"
-            android:layout_height="match_parent" />
-
-        <TextView
-            android:id="@+id/zoom_view"
-            android:textSize="50sp"
-            android:textAlignment="center"
-            android:layout_weight="2"
-            android:layout_width="0dp"
-            android:layout_height="match_parent" />
-
-        <ImageButton
-            android:layout_weight="1"
-            android:id="@+id/zoom_btn"
-            android:contentDescription="@string/zoom_content_description"
-            android:src="@drawable/zoom"
-            android:scaleType="fitCenter"
-            android:background="@android:color/transparent"
-            android:layout_width="0dp"
-            android:layout_height="match_parent" />
-    </LinearLayout>
-
-    <WebView
-        android:layout_marginTop="10dp"
-        android:id="@+id/update_check_webView"
-        android:layout_width="match_parent"
-        android:layout_height="200dp" />
-
-    <LinearLayout
         android:orientation="vertical"
-        android:layout_marginTop="10dp"
+        android:padding="10dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent">
 
-        <TextView
-            android:fontFamily="@font/pt_mono_regular"
-            android:text="@string/app_name"
-            android:textSize="20sp"
-            android:textAlignment="center"
+        <LinearLayout
+            android:orientation="horizontal"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="70dp">
 
-        <TextView
-            android:id="@+id/appVersion"
-            android:textSize="20sp"
-            android:textAlignment="center"
-            android:fontFamily="@font/pt_mono_regular"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            <ImageButton
+                android:layout_weight="1"
+                android:id="@+id/unzoom_btn"
+                android:contentDescription="@string/unzoom_content_description"
+                android:src="@drawable/unzoom"
+                android:scaleType="fitCenter"
+                android:background="@android:color/transparent"
+                android:layout_width="0dp"
+                android:layout_height="match_parent" />
 
-        <TextView
-            android:id="@+id/copyright"
-            android:fontFamily="@font/pt_mono_regular"
-            android:textSize="20sp"
-            android:textAlignment="center"
+            <TextView
+                android:id="@+id/zoom_view"
+                android:textSize="30sp"
+                android:textAlignment="center"
+                android:layout_weight="2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent" />
+
+            <ImageButton
+                android:layout_weight="1"
+                android:id="@+id/zoom_btn"
+                android:contentDescription="@string/zoom_content_description"
+                android:src="@drawable/zoom"
+                android:scaleType="fitCenter"
+                android:background="@android:color/transparent"
+                android:layout_width="0dp"
+                android:layout_height="match_parent" />
+        </LinearLayout>
+
+        <WebView
+            android:layout_marginTop="10dp"
+            android:id="@+id/update_check_webView"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="200dp" />
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <CheckBox
+                android:id="@+id/use_custom_style_cb"
+                android:text="@string/use_custom_style"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <LinearLayout
+                android:id="@+id/monochrome_settings_container"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <Button
+                    android:id="@+id/select_bgc_btn"
+                    android:text="@string/select_background_color"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <Button
+                    android:id="@+id/select_fgc_btn"
+                    android:text="@string/select_foreground_color"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <LinearLayout
+                    android:baselineAligned="true"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_weight="1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:text="@string/select_spacing"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                        <NumberPicker
+                            android:id="@+id/select_space_np"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_weight="1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:text="@string/select_corner_roundness"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+
+                        <NumberPicker
+                            android:id="@+id/select_br_np"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_marginTop="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:fontFamily="@font/pt_mono_regular"
+                android:text="@string/app_name"
+                android:textSize="20sp"
+                android:textAlignment="center"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/appVersion"
+                android:textSize="20sp"
+                android:textAlignment="center"
+                android:fontFamily="@font/pt_mono_regular"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/copyright"
+                android:fontFamily="@font/pt_mono_regular"
+                android:textSize="20sp"
+                android:textAlignment="center"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
     </LinearLayout>
 
-</LinearLayout>
+</ScrollView>

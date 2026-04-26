@@ -18,4 +18,9 @@
     <string name="settings_button_content_description">Settings button</string>
     <string name="unzoom_content_description">Unzoom</string>
     <string name="zoom_content_description">Zoom</string>
+    <string name="use_custom_style">Use custom style</string>
+    <string name="select_background_color">Select Background Color</string>
+    <string name="select_foreground_color">Select Foreground Color</string>
+    <string name="select_spacing">Select Spacing</string>
+    <string name="select_corner_roundness">Select Corner roundness</string>
 </resources>

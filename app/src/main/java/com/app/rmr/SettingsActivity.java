@@ -3,14 +3,18 @@ package com.app.rmr;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.CheckBox;
+import android.widget.NumberPicker;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -19,9 +23,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.app.rmr.util.Utils;
+
 import java.util.Calendar;
-import java.util.Date;
-import java.util.TimeZone;
+
+import yuku.ambilwarna.AmbilWarnaDialog;
 
 public class SettingsActivity extends AppCompatActivity {
     private TextView mZoomView;
@@ -57,6 +63,81 @@ public class SettingsActivity extends AppCompatActivity {
         String year = String.valueOf(Calendar.getInstance().get(Calendar.YEAR));
         TextView copyrightView = findViewById(R.id.copyright);
         copyrightView.setText("© "+year+" Jason Tantaros\nAll rights reserved.");
+
+        // Set min/max values and listeners for number inputs.
+        NumberPicker brInput = findViewById(R.id.select_br_np);
+        brInput.setMinValue(0);
+        brInput.setMaxValue(100);
+        brInput.setOnValueChangedListener((picker, oldVal, newVal) ->
+                getSharedPreferences("style", Context.MODE_PRIVATE)
+                    .edit()
+                    .putInt("br", newVal)
+                    .apply()
+        );
+
+        NumberPicker spaceInput = findViewById(R.id.select_space_np);
+        spaceInput.setMinValue(0);
+        spaceInput.setMaxValue(100);
+        spaceInput.setOnValueChangedListener((picker, oldVal, newVal) ->
+                getSharedPreferences("style", Context.MODE_PRIVATE)
+                    .edit()
+                    .putInt("m", newVal)
+                    .putInt("p", newVal)
+                    .apply()
+        );
+
+        // Set listeners for select bg/fg color buttons.
+        int prevBgc = Color.parseColor("#"+getSharedPreferences("style", Context.MODE_PRIVATE).getString("bc", "000000"));
+        findViewById(R.id.select_bgc_btn)
+                .setOnClickListener(ignored -> new AmbilWarnaDialog(this, prevBgc, false, new AmbilWarnaDialog.OnAmbilWarnaListener() {
+                    @Override
+                    public void onCancel(AmbilWarnaDialog dialog) {
+                        // nothing
+                    }
+
+                    @Override
+                    public void onOk(AmbilWarnaDialog dialog, int color) {
+                        getSharedPreferences("style", Context.MODE_PRIVATE)
+                                .edit()
+                                .putString("bc", String.format("%06X", (0xFFFFFF & color)))
+                                .apply();
+                    }
+                }).show());
+
+        int prevFgc = Color.parseColor("#"+getSharedPreferences("style", Context.MODE_PRIVATE).getString("fc", "000000"));
+        findViewById(R.id.select_fgc_btn)
+                .setOnClickListener(ignored -> new AmbilWarnaDialog(this, prevFgc, false, new AmbilWarnaDialog.OnAmbilWarnaListener() {
+                    @Override
+                    public void onCancel(AmbilWarnaDialog dialog) {
+                        // nothing
+                    }
+
+                    @Override
+                    public void onOk(AmbilWarnaDialog dialog, int color) {
+                        getSharedPreferences("style", Context.MODE_PRIVATE)
+                                .edit()
+                                .putString("fc", String.format("%06X", (0xFFFFFF & color)))
+                                .apply();
+                    }
+                }).show());
+
+        // Config use_custom_style_cb
+        ViewGroup viewGroup = findViewById(R.id.monochrome_settings_container);
+        CheckBox checkBox = findViewById(R.id.use_custom_style_cb);
+        checkBox.setOnClickListener(v -> {
+            viewGroup.setVisibility(checkBox.isChecked() ? View.VISIBLE : View.GONE);
+            getSharedPreferences("style", Context.MODE_PRIVATE)
+                    .edit()
+                    .putBoolean("use_monochrome", checkBox.isChecked())
+                    .apply();
+        });
+
+        // LOAD PREVIOUSLY SAVED SETTINGS
+        checkBox.setChecked(getSharedPreferences("style", Context.MODE_PRIVATE).getBoolean("use_monochrome", false));
+        viewGroup.setVisibility(checkBox.isChecked() ? View.VISIBLE : View.GONE);
+
+        brInput.setValue(getSharedPreferences("style", Context.MODE_PRIVATE).getInt("space", 0));
+        spaceInput.setValue(getSharedPreferences("style", Context.MODE_PRIVATE).getInt("br", 0));
     }
 
     private void initUpdateCheck() {

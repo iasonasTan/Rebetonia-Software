@@ -1,8 +1,9 @@
-package com.app.rmr;
+package com.app.rmr.util;
 
 import android.app.AlertDialog;
 import android.content.Context;
-import android.content.DialogInterface;
+
+import com.app.rmr.R;
 
 public final class Greeter {
 

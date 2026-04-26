@@ -1,4 +1,4 @@
-package com.app.rmr;
+package com.app.rmr.util;
 
 import android.content.Context;
 import android.content.pm.PackageInfo;
@@ -6,7 +6,10 @@ import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.util.Log;
 
+import java.util.Map;
 import java.util.function.Function;
+
+import kotlin.collections.builders.MapBuilder;
 
 /**
  * This class contains documented, reusable utility methods and classes.
@@ -48,7 +51,7 @@ public final class Utils {
     private Utils() {
     }
 
-    static String getAppVersion(Context context) {
+    public static String getAppVersion(Context context) {
         try {
             PackageManager packageManager = context.getPackageManager();
             PackageInfo packageInfo = packageManager.getPackageInfo(context.getPackageName(), 0);
@@ -57,4 +60,5 @@ public final class Utils {
             return "Could not get app version";
         }
     }
+
 }

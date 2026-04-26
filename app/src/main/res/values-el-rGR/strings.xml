@@ -16,4 +16,10 @@
     <string name="settings_button_content_description">Κουμπί ρυθμίσεων</string>
     <string name="unzoom_content_description">Σμίκρυνση</string>
     <string name="zoom_content_description">Μεγέθυνση</string>
+
+    <string name="use_custom_style">Χρήση προσαρμοσμένου στυλ</string>
+    <string name="select_background_color">Επιλογή χρώματος φόντου</string>
+    <string name="select_foreground_color">Επιλογή χρώματος κειμένου</string>
+    <string name="select_spacing">Επιλογή απόστασης</string>
+    <string name="select_corner_roundness">Επιλογή στρογγυλότητας γωνιών</string>
 </resources>
