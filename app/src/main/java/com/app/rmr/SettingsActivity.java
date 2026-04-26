@@ -81,8 +81,8 @@ public class SettingsActivity extends AppCompatActivity {
         spaceInput.setOnValueChangedListener((picker, oldVal, newVal) ->
                 getSharedPreferences("style", Context.MODE_PRIVATE)
                     .edit()
-                    .putInt("m", newVal)
-                    .putInt("p", newVal)
+                    .putInt("m", newVal/2)
+                    .putInt("p", newVal/2)
                     .apply()
         );
 
@@ -136,8 +136,8 @@ public class SettingsActivity extends AppCompatActivity {
         checkBox.setChecked(getSharedPreferences("style", Context.MODE_PRIVATE).getBoolean("use_monochrome", false));
         viewGroup.setVisibility(checkBox.isChecked() ? View.VISIBLE : View.GONE);
 
-        brInput.setValue(getSharedPreferences("style", Context.MODE_PRIVATE).getInt("space", 0));
-        spaceInput.setValue(getSharedPreferences("style", Context.MODE_PRIVATE).getInt("br", 0));
+        spaceInput.setValue(getSharedPreferences("style", Context.MODE_PRIVATE).getInt("m", 0)); // OR "p"
+        brInput.setValue(getSharedPreferences("style", Context.MODE_PRIVATE).getInt("br", 0));
     }
 
     private void initUpdateCheck() {
