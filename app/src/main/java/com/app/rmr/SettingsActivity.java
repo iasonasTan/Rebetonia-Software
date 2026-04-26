@@ -99,7 +99,7 @@ public class SettingsActivity extends AppCompatActivity {
                     public void onOk(AmbilWarnaDialog dialog, int color) {
                         getSharedPreferences("style", Context.MODE_PRIVATE)
                                 .edit()
-                                .putString("bc", String.format("%06X", (0xFFFFFF & color)))
+                                .putString("bc", Utils.colorAndroidToHex(color))
                                 .apply();
                     }
                 }).show());
@@ -116,7 +116,7 @@ public class SettingsActivity extends AppCompatActivity {
                     public void onOk(AmbilWarnaDialog dialog, int color) {
                         getSharedPreferences("style", Context.MODE_PRIVATE)
                                 .edit()
-                                .putString("fc", String.format("%06X", (0xFFFFFF & color)))
+                                .putString("fc", Utils.colorAndroidToHex(color))
                                 .apply();
                     }
                 }).show());

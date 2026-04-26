@@ -61,4 +61,12 @@ public final class Utils {
         }
     }
 
+    /**
+     * Convert a NON RGBA android color to a HTML Hex Color.
+     * @param color Android color to convert.
+     * @return Given color in HTML Hex format.
+     */
+    public static String colorAndroidToHex(int color) {
+        return String.format("%06X", (0xFFFFFF & color));
+    }
 }

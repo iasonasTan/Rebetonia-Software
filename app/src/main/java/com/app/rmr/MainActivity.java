@@ -4,10 +4,15 @@ import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -97,7 +102,19 @@ public class MainActivity extends AppCompatActivity {
         super.onResume();
         int zoom = getSharedPreferences("zoomPreferences", Context.MODE_PRIVATE).getInt("zoom", 100);
         mWebView.getSettings().setTextZoom(zoom);
-        mWebView.reload();
+        mWebView.loadUrl(URLManager.getUrl(this, false));
+
+        ViewGroup viewGroup = findViewById(R.id.top_layout);
+        TypedValue typedValue = new TypedValue();
+        getTheme().resolveAttribute(android.R.attr.colorBackground, typedValue, true);
+        int defaultColor = typedValue.data;
+        if(getSharedPreferences("style", Context.MODE_PRIVATE).getBoolean("use_monochrome", false)) {
+            viewGroup.setBackgroundColor(Color.parseColor(
+                    "#"+getSharedPreferences("style", Context.MODE_PRIVATE).getString("bc", Utils.colorAndroidToHex(defaultColor))
+            ));
+        } else {
+            viewGroup.setBackgroundColor(defaultColor);
+        }
     }
 
     private final class RefreshListener implements View.OnClickListener {
