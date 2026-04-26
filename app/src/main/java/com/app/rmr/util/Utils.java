@@ -6,10 +6,7 @@ import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.util.Log;
 
-import java.util.Map;
 import java.util.function.Function;
-
-import kotlin.collections.builders.MapBuilder;
 
 /**
  * This class contains documented, reusable utility methods and classes.
@@ -51,6 +48,11 @@ public final class Utils {
     private Utils() {
     }
 
+    /**
+     * Retrieves the version name of the application.
+     * @param context The application context.
+     * @return The version name string, or an error message if it cannot be retrieved.
+     */
     public static String getAppVersion(Context context) {
         try {
             PackageManager packageManager = context.getPackageManager();

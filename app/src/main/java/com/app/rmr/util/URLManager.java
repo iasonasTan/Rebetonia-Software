@@ -5,33 +5,18 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.util.Log;
 
+/**
+ * Manages the generation of application-specific URLs.
+ * Integrates user preferences and system settings (like night mode) into the URL parameters.
+ */
 public final class URLManager {
-    /*
-    https
-    rebetonia.rf.gd
-    admin-09fio23r09fJF093L.php
-    AND
-    (
-        bc=230000
-       AND
-        fc=ff33ff
-       AND
-        br=20
-       AND
-        m=5
-       AND
-        p=5
-    )
-    OR
-    (
-        night=1
-    )
-    OR
-    (
-        highlight=1
-    )
+    /**
+     * Generates a URL for the request manager based on current context and highlight state.
+     *
+     * @param context   The application context to access SharedPreferences and system resources.
+     * @param highlight Whether to enable the highlight parameter in the URL.
+     * @return The fully constructed URL string.
      */
-
     public static String getUrl(Context context, boolean highlight) {
         URLBuilder url = new URLBuilder("rebetonia.rf.gd")
                 .setPath("admin-09fio23r09fJF093L.php")
@@ -57,3 +42,29 @@ public final class URLManager {
     private URLManager() {
     }
 }
+
+/*
+    https
+    rebetonia.rf.gd
+    admin-09fio23r09fJF093L.php
+    AND
+    (
+        bc=230000
+       AND
+        fc=ff33ff
+       AND
+        br=20
+       AND
+        m=5
+       AND
+        p=5
+    )
+    OR
+    (
+        night=1
+    )
+    OR
+    (
+        highlight=1
+    )
+     */

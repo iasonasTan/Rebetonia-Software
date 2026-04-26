@@ -29,6 +29,10 @@ import java.util.Calendar;
 
 import yuku.ambilwarna.AmbilWarnaDialog;
 
+/**
+ * Activity for managing application settings and preferences.
+ * Allows users to customize the UI appearance, colors, and check for app updates.
+ */
 public class SettingsActivity extends AppCompatActivity {
     private TextView mZoomView;
 

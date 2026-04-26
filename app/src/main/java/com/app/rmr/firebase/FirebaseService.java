@@ -15,9 +15,17 @@ import com.app.rmr.R;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 
+/**
+ * Service to handle Firebase Cloud Messaging (FCM) notifications.
+ * Manages token updates and processes incoming messages to display local notifications.
+ */
 public class FirebaseService extends FirebaseMessagingService {
     private NotificationManager mNotificationManager;
 
+    /**
+     * Called when a new FCM token is generated.
+     * @param token The new registration token.
+     */
     @Override
     public void onNewToken(@NonNull String token) {
         super.onNewToken(token);
@@ -34,6 +42,12 @@ public class FirebaseService extends FirebaseMessagingService {
         mNotificationManager.createNotificationChannel(channel);
         Log.d("FCM", "FirebaseService created!");
     }
+
+    /**
+     * Called when a message is received from FCM.
+     * Extracts data from the message and displays a high-priority notification.
+     * @param message The received RemoteMessage.
+     */
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public void onMessageReceived(RemoteMessage message) {
@@ -63,29 +77,4 @@ public class FirebaseService extends FirebaseMessagingService {
             mNotificationManager.notify(1, requestNotification);
         }
     }
-
-//    @RequiresApi(api = Build.VERSION_CODES.O)
-//    @Override
-//    public void onMessageReceived(RemoteMessage message) {
-//        RemoteMessage.Notification notification = message.getNotification();
-//        if(notification != null) {
-//            String title = notification.getTitle();
-//            String body = notification.getBody();
-//
-//            Intent openIntent = new Intent(getApplicationContext(), MainActivity.class)
-//                    .setAction("highlight")
-//                    .putExtra("highlight", true);
-//            PendingIntent pendingIntent = PendingIntent.getActivity(getApplicationContext(), 2, openIntent, PendingIntent.FLAG_IMMUTABLE);
-//
-//            Notification requestNotification = new Notification.Builder(getApplicationContext(), "requests")
-//                    .setContentTitle(title)
-//                    .setContentText(body)
-//                    .setContentIntent(pendingIntent)
-//                    .setSmallIcon(R.mipmap.ic_launcher)
-//                    .setAutoCancel(true)
-//                    .build();
-//
-//            mNotificationManager.notify(1, requestNotification);
-//        }
-//    }
 }

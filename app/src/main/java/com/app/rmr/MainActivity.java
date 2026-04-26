@@ -5,8 +5,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -31,6 +29,10 @@ import com.app.rmr.util.URLManager;
 import com.app.rmr.util.Utils;
 import com.google.firebase.messaging.FirebaseMessaging;
 
+/**
+ * The main entry point of the application.
+ * Hosts a WebView to display the request management interface and handles FCM topic subscriptions.
+ */
 public class MainActivity extends AppCompatActivity {
     private WebView mWebView;
 
