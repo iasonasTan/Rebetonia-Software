@@ -26,4 +26,7 @@
 
     <string name="border_weight">Border weight</string>
     <string name="font_weight">Font weight</string>
+    <string name="fullscreen_app">Fullscreen app</string>
+    <string name="restart_app_desc">You have to restart the app for these changes to take effect.</string>
+    <string name="restart_app">Restart app?</string>
 </resources>

@@ -22,4 +22,10 @@
     <string name="select_foreground_color">Seleziona colore del testo</string>
     <string name="select_spacing">Seleziona spaziatura</string>
     <string name="select_corner_roundness">Seleziona arrotondamento angoli</string>
+
+    <string name="border_weight">Spessore del bordo</string>
+    <string name="font_weight">Spessore del carattere</string>
+    <string name="fullscreen_app">App a schermo intero</string>
+    <string name="restart_app_desc">È necessario riavviare l\'app affinché le modifiche abbiano effetto.</string>
+    <string name="restart_app">Riavviare l\'app?</string>
 </resources>

@@ -11,8 +11,8 @@ android {
         applicationId = "com.app.rmr"
         minSdk = 25
         targetSdk = 36
-        versionCode = 4
-        versionName = "4.5"
+        versionCode = 5
+        versionName = "5.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

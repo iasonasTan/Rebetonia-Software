@@ -2,7 +2,6 @@ package com.app.rmr.util;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.graphics.Color;
 import android.util.Log;
 
 /**

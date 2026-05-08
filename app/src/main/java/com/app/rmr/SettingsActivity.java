@@ -1,6 +1,7 @@
 package com.app.rmr;
 
 import android.annotation.SuppressLint;
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -111,6 +112,8 @@ public class SettingsActivity extends AppCompatActivity {
                         .apply()
         );
 
+        CheckBox fullScreen = findViewById(R.id.full_screen_cb); // Listener added after loading.
+
         // Set listeners for select bg/fg color buttons.
         int prevBgc = Color.parseColor("#"+getSharedPreferences("style", Context.MODE_PRIVATE).getString("bc", "000000"));
         findViewById(R.id.select_bgc_btn)
@@ -169,6 +172,18 @@ public class SettingsActivity extends AppCompatActivity {
         brInput.setValue(prefs.getInt("br", 0));
         fwInput.setValue(prefs.getInt("fw", 0));
         bwInput.setValue(prefs.getInt("bw", 0));
+        fullScreen.setChecked(prefs.getBoolean("fullscreen", false));
+
+        fullScreen.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            getSharedPreferences("style", Context.MODE_PRIVATE)
+                    .edit()
+                    .putBoolean("fullscreen", isChecked)
+                    .apply();
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.restart_app)
+                    .setMessage(R.string.restart_app_desc)
+                    .show();
+        });
     }
 
     private void initUpdateCheck() {

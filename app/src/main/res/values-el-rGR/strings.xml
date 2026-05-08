@@ -22,4 +22,10 @@
     <string name="select_foreground_color">Επιλογή χρώματος κειμένου</string>
     <string name="select_spacing">Επιλογή απόστασης</string>
     <string name="select_corner_roundness">Επιλογή στρογγυλότητας γωνιών</string>
+
+    <string name="border_weight">Πάχος περιγράμματος</string>
+    <string name="font_weight">Πάχος γραμματοσειράς</string>
+    <string name="fullscreen_app">Πλήρης οθόνη</string>
+    <string name="restart_app_desc">Πρέπει να επανεκκινήσεις την εφαρμογή για να ισχύσουν οι αλλαγές.</string>
+    <string name="restart_app">Επανεκκίνηση εφαρμογής;</string>
 </resources>

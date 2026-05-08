@@ -1,9 +1,4 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
     <!-- Base application theme. -->
-    <style name="Base.Theme.RequestManagerRebetonia" parent="Theme.AppCompat">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
-    </style>
 
-    <style name="Theme.RequestManagerRebetonia" parent="Base.Theme.RequestManagerRebetonia" />
 </resources>
