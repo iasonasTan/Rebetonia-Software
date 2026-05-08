@@ -3,6 +3,7 @@ package com.app.rmr;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -74,9 +75,9 @@ public class SettingsActivity extends AppCompatActivity {
         brInput.setMaxValue(100);
         brInput.setOnValueChangedListener((picker, oldVal, newVal) ->
                 getSharedPreferences("style", Context.MODE_PRIVATE)
-                    .edit()
-                    .putInt("br", newVal)
-                    .apply()
+                        .edit()
+                        .putInt("br", newVal)
+                        .apply()
         );
 
         NumberPicker spaceInput = findViewById(R.id.select_space_np);
@@ -84,16 +85,37 @@ public class SettingsActivity extends AppCompatActivity {
         spaceInput.setMaxValue(100);
         spaceInput.setOnValueChangedListener((picker, oldVal, newVal) ->
                 getSharedPreferences("style", Context.MODE_PRIVATE)
-                    .edit()
-                    .putInt("m", newVal/2)
-                    .putInt("p", newVal/2)
-                    .apply()
+                        .edit()
+                        .putInt("m", newVal/2)
+                        .putInt("p", newVal/2)
+                        .apply()
+        );
+
+        NumberPicker fwInput = findViewById(R.id.select_fw);
+        fwInput.setMinValue(1);
+        fwInput.setMaxValue(9);
+        fwInput.setOnValueChangedListener((picker, oldVal, newVal) ->
+                getSharedPreferences("style", Context.MODE_PRIVATE)
+                        .edit()
+                        .putInt("fw", newVal)
+                        .apply()
+        );
+
+        NumberPicker bwInput = findViewById(R.id.select_bw);
+        bwInput.setMinValue(0);
+        bwInput.setMaxValue(100);
+        bwInput.setOnValueChangedListener((picker, oldVal, newVal) ->
+                getSharedPreferences("style", Context.MODE_PRIVATE)
+                        .edit()
+                        .putInt("bw", newVal)
+                        .apply()
         );
 
         // Set listeners for select bg/fg color buttons.
         int prevBgc = Color.parseColor("#"+getSharedPreferences("style", Context.MODE_PRIVATE).getString("bc", "000000"));
         findViewById(R.id.select_bgc_btn)
-                .setOnClickListener(ignored -> new AmbilWarnaDialog(this, prevBgc, false, new AmbilWarnaDialog.OnAmbilWarnaListener() {
+                .setOnClickListener(ignored -> new AmbilWarnaDialog(this, prevBgc, false, new AmbilWarnaDialog
+                        .OnAmbilWarnaListener() {
                     @Override
                     public void onCancel(AmbilWarnaDialog dialog) {
                         // nothing
@@ -110,7 +132,8 @@ public class SettingsActivity extends AppCompatActivity {
 
         int prevFgc = Color.parseColor("#"+getSharedPreferences("style", Context.MODE_PRIVATE).getString("fc", "000000"));
         findViewById(R.id.select_fgc_btn)
-                .setOnClickListener(ignored -> new AmbilWarnaDialog(this, prevFgc, false, new AmbilWarnaDialog.OnAmbilWarnaListener() {
+                .setOnClickListener(ignored -> new AmbilWarnaDialog(this, prevFgc, false, new AmbilWarnaDialog
+                        .OnAmbilWarnaListener() {
                     @Override
                     public void onCancel(AmbilWarnaDialog dialog) {
                         // nothing
@@ -137,11 +160,15 @@ public class SettingsActivity extends AppCompatActivity {
         });
 
         // LOAD PREVIOUSLY SAVED SETTINGS
-        checkBox.setChecked(getSharedPreferences("style", Context.MODE_PRIVATE).getBoolean("use_monochrome", false));
+        SharedPreferences prefs = getSharedPreferences("style", Context.MODE_PRIVATE);
+
+        checkBox.setChecked(prefs.getBoolean("use_monochrome", false));
         viewGroup.setVisibility(checkBox.isChecked() ? View.VISIBLE : View.GONE);
 
-        spaceInput.setValue(getSharedPreferences("style", Context.MODE_PRIVATE).getInt("m", 0)); // OR "p"
-        brInput.setValue(getSharedPreferences("style", Context.MODE_PRIVATE).getInt("br", 0));
+        spaceInput.setValue((prefs.getInt("m", 0)+prefs.getInt("p", 0))/2);
+        brInput.setValue(prefs.getInt("br", 0));
+        fwInput.setValue(prefs.getInt("fw", 0));
+        bwInput.setValue(prefs.getInt("bw", 0));
     }
 
     private void initUpdateCheck() {
@@ -163,10 +190,8 @@ public class SettingsActivity extends AppCompatActivity {
         // noinspection all
         settings.setJavaScriptEnabled(true);
         StringBuilder urlBuilder = new StringBuilder("https://rebetonia.rf.gd/check_version.php")
-                .append("?")
-                .append("version=").append(Utils.getAppVersion(getBaseContext()))
-                .append("&")
-                .append("night=").append(Utils.isNightMode(getBaseContext()) ? 1 : 0);
+                .append("?").append("version=").append(Utils.getAppVersion(getBaseContext()))
+                .append("&").append("night=").append(Utils.isNightMode(getBaseContext()) ? 1 : 0);
         Log.d("url-gen", "Generated URL : "+ urlBuilder);
         webView.loadUrl(urlBuilder.toString());
     }

@@ -31,6 +31,8 @@ public final class URLManager {
             url.addProperty("m",  String.valueOf(preferences.getInt("m",  2)));
             url.addProperty("p",  String.valueOf(preferences.getInt("p",  2)));
             url.addProperty("br", String.valueOf(preferences.getInt("br", 5)));
+            url.addProperty("fw", String.valueOf(preferences.getInt("fw", 2)*100));
+            url.addProperty("bw", String.valueOf(preferences.getInt("bw", 2)));
         } else if (Utils.isNightMode(context)) {
             url.addProperty("night", "1");
         }
