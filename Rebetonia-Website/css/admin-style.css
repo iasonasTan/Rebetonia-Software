@@ -1,0 +1,86 @@
+/**
+ * That's the default styel for admin-*.php
+ * This may be overriden by user properties (after ? in url).
+ */
+
+* {
+    margin: 4px;
+}
+button {
+    font-size: 20px;
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    margin-bottom: 2px;
+    margin-top 2px;
+}
+.section-title {
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    margin-top: 25px;
+}
+.rb-delete {
+    color: red;
+}
+.rb-restore {
+    color: green;
+}
+.mark_important {
+    color: blue;
+}
+.mark_not_important {
+    color: red;
+}
+.request {
+    padding: 7px;
+    border: solid 3px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+}
+.buttons_div {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+}
+.info_div {
+    text-align: left;
+    /* width: 50%; */
+}
+
+/* DAY */
+body.day {
+    background-color: #ffffff;
+    color: #000000;
+}
+body.day .request {
+    border-color: #000000;
+}
+body.day button {
+    background: transparent;
+    border: 1px solid #cccccc;
+}
+
+/* NIGHT */
+body.night {
+    background-color: #121212;
+    color: #ffffff;
+}
+body.night .request {
+    border-color: #ffffff;
+}
+body.night button {
+    background: transparent;
+    border: 1px solid #444444;
+    color: inherit;
+}
+body.night .delete {
+    color: #ff6666;
+}
+body.night .restore {
+    color: #66ff66;
+}
+body.night .mark_important {
+    color: #6699ff;
+}
