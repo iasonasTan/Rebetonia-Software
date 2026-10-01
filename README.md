@@ -1,2 +1,4 @@
-# Rebetonia Request Manager
-That's a request manager application for the **data base** of the [Rebetonia Website](https://rebetonia.rf.gd/index.html).
+# Rebetonia.RF.GD
+That's Rebetonia's software collection.
+It includes **every piece** of software that has
+ever been written by _Jason Tan_ for _Rebetonia_.

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rebetonia — Αίτημα εμφάνισης</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="./css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="rb-logo-area">
+        <img class="rb-logo-img" src="resources/favicon-round.webp" alt="Rebetonia">
+        <p class="rb-tagline">Στείλτε μας το αίτημά σας</p>
+    </div>
+
+    <div class="rb-card">
+        <h1 class="rb-card-title">Αίτημα εμφάνισης</h1>
+        <p class="rb-card-sub">Συμπληρώστε τη φόρμα και θα επικοινωνήσουμε μαζί σας</p>
+        <div class="rb-divider"></div>
+
+        <form method="POST" action="submit.php">
+            <div class="rb-field">
+                <label class="rb-label">Στοιχεία επικοινωνίας</label>
+                <span class="rb-hint">Τηλέφωνο, email ή οτιδήποτε θα μας βοηθήσει να σας βρούμε</span>
+                <input class="rb-input" type="text" name="contact" placeholder="π.χ. 6912345678 ή email@gmail.com" required>
+            </div>
+
+            <div class="rb-field">
+                <label class="rb-label">Προτεινόμενη αμοιβή (€)</label>
+                <span class="rb-hint">Το ποσό που σκέφτεστε να διαθέσετε για την εμφάνιση</span>
+                <input class="rb-input" type="number" name="euros" min="0" step="1" placeholder="π.χ. 150€" required>
+            </div>
+
+            <div class="rb-field">
+                <label class="rb-label">Διάρκεια εμφάνισης</label>
+                <span class="rb-hint">Πόση ώρα θέλετε να παίξουμε</span>
+                <div class="rb-time-row">
+                    <div class="rb-time-col">
+                        <label>Ώρες</label>
+                        <input class="rb-input" type="number" id="hours_input" min="0" max="12" step="1" placeholder="0">
+                    </div>
+                    <div class="rb-time-sep">:</div>
+                    <div class="rb-time-col">
+                        <label>Λεπτά</label>
+                        <input class="rb-input" type="number" id="mins_input" min="0" max="59" step="1" placeholder="0">
+                    </div>
+                    <input type="hidden" name="minutes" id="total_minutes" value="0">
+                </div>
+            </div>
+
+            <div class="rb-field">
+                <label class="rb-label">
+                    Επιπλέον πληροφορίες
+                    <span style="font-weight:400; text-transform:none; font-size:11px; opacity:0.5;">(προαιρετικό)</span>
+                </label>
+                <span class="rb-hint">Περιστάσεις, τραγούδια που θέλετε, ιδιαίτερες απαιτήσεις...</span>
+                <textarea class="rb-input" name="info" rows="3" placeholder="π.χ. Γάμος στις 15 Αυγούστου, θέλουμε Βαμβακάρη..."></textarea>
+            </div>
+
+            <button class="rb-submit" type="submit" onclick="updateMinutes()">Αποστολή αιτήματος</button>
+            <p class="rb-note">Θα επικοινωνήσουμε μαζί σας το συντομότερο δυνατό</p>
+        </form>
+    </div>
+
+    <p class="rb-footer">Rebetonia © 2026</p>
+    <p class="rb-footer">Developer: <a class="rb-footer" href="https://instagram.com/iasonas_tan">Jason Tantaros</a></p>
+
+    <script>
+        function updateMinutes() {
+            const h = parseInt(document.getElementById('hours_input').value) || 0;
+            const m = parseInt(document.getElementById('mins_input').value) || 0;
+            document.getElementById('total_minutes').value = h * 60 + m;
+        }
+    </script>
+</body>
+</html>

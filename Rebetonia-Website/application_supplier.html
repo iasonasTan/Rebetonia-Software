@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin App - Download</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .rb-section {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="rb-body">
+        <div class="rb-section" id="main-section">
+            <h2 class="rb-section-title">Κατεβάστε την τελευταία εκδωση της εφαρμογής</h2>
+            <div class="rb-divider"></div>
+            <a class="rb-home-btn" href="./resources/app.apk" download="request-manager.apk">Λήψη</a>
+        </div>
+    </div>
+    
+    <script>
+        const downloadButton = document.querySelector(".rb-home-btn");
+        downloadButton.addEventListener("click", function() {
+            document.querySelector("#main-section").innerHTML += "<p>Η λήψη θα ξεκινήσει αμέσως.<p/>";
+            document.querySelector("#main-section").innerHTML += "<p>θα χρειαστέι να εγκαταστήσετε την εφαρμογή χρειροκίνιτα<p/>";
+        });
+    </script>
+</body>
+</html>
