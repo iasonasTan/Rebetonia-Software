@@ -17,3 +17,4 @@ local.properties
 .vscode
 .DS_Store
 Thumbs.db
+**/00Tree.html
